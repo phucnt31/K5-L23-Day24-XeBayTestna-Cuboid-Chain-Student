@@ -1,0 +1,81 @@
+{
+  "loi_tac_gia": [
+    {
+      "tac_gia": "Dang",
+      "ma_loi": "E2",
+      "so_loi": 2
+    },
+    {
+      "tac_gia": "Khanh",
+      "ma_loi": "E2",
+      "so_loi": 1
+    },
+    {
+      "tac_gia": "Khanh",
+      "ma_loi": "E4",
+      "so_loi": 1
+    },
+    {
+      "tac_gia": "Phuc",
+      "ma_loi": "E2",
+      "so_loi": 1
+    },
+    {
+      "tac_gia": "Phuc",
+      "ma_loi": "E3",
+      "so_loi": 1
+    },
+    {
+      "tac_gia": "Quan",
+      "ma_loi": "E2",
+      "so_loi": 9
+    },
+    {
+      "tac_gia": "Quan",
+      "ma_loi": "E3",
+      "so_loi": 1
+    },
+    {
+      "tac_gia": "Trinh",
+      "ma_loi": "E3",
+      "so_loi": 2
+    },
+    {
+      "tac_gia": "Trinh",
+      "ma_loi": "E4",
+      "so_loi": 1
+    }
+  ],
+  "loi_con_ton_sau_k1": [
+    {
+      "k1": "Dang",
+      "ma_loi": "E2",
+      "so_loi": 9
+    },
+    {
+      "k1": "Khanh",
+      "ma_loi": "E2",
+      "so_loi": 3
+    },
+    {
+      "k1": "Khanh",
+      "ma_loi": "E3",
+      "so_loi": 1
+    },
+    {
+      "k1": "Phuc",
+      "ma_loi": "E2",
+      "so_loi": 4
+    },
+    {
+      "k1": "Quan",
+      "ma_loi": "E2",
+      "so_loi": 5
+    },
+    {
+      "k1": "Trinh",
+      "ma_loi": "E2",
+      "so_loi": 14
+    }
+  ]
+}
