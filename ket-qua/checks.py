@@ -180,70 +180,86 @@ def _bev_iou(box_a, box_b):
 
 
 def rule_overlap(box, ctx):
-    """Flag suspiciously overlapping cuboids as possible duplicate boxes."""
+    """Flag overlapping cuboids (BEV-IoU > 0.30) on both boxes in the pair."""
     for other in ctx.neighbors(box, 8.0):
         if other["id"] == box["id"]:
             continue
-
-        # Check each pair once to avoid unnecessary calculations.
-        if str(other["id"]) <= str(box["id"]):
-            continue
-
         if _bev_iou(box, other) > 0.30:
             return ["E6"]
+    return []
 
+
+def rule_ego(box, ctx):
+    """Flag ghost detections located inside the ego-vehicle footprint."""
+    dist = math.hypot(box["x"], box["y"])
+    return ["E6"] if dist < 1.6 and abs(box["x"]) < 0.45 else []
+
+
+def rule_class_dim(box, ctx):
+    """Flag Car labels whose physical dimensions match Truck or Bus per R-XBT-05."""
+    if box["cls"] == "Car" and (box["l"] > 6.5 or (box["w"] > 2.35 and box["h"] > 2.40)):
+        return ["E4"]
     return []
 
 
 def rule_center(box, ctx):
-    """Flag a large offset between box center and LiDAR point median."""
-    points = ctx.points_in_box(box)
+    """Flag severe center offset where LiDAR points cluster tightly at a box edge.
 
-    # Sparse point clouds are not reliable enough for center estimation.
-    if len(points) < 10:
+    Because LiDAR sees only the near face of large vehicles, we compare median
+    local coordinates (u, v) relative to box dimensions so normal one-sided
+    vehicle returns are not over-flagged.
+    """
+    points = ctx.points_in_box(box)
+    if len(points) < 15:
         return []
 
-    median_x = float(np.median(points[:, 0]))
-    median_y = float(np.median(points[:, 1]))
+    dx = points[:, 0] - box["x"]
+    dy = points[:, 1] - box["y"]
+    c, s = math.cos(box["yaw"]), math.sin(box["yaw"])
+    u = c * dx + s * dy
+    v = -s * dx + c * dy
+    med_u = abs(float(np.median(u)))
+    med_v = abs(float(np.median(v)))
+    offset = math.hypot(med_u, med_v)
 
-    offset = math.hypot(
-        median_x - box["x"],
-        median_y - box["y"],
-    )
-
-    # This is a review threshold, not an automatic proof of a wrong center.
-    return ["E7"] if offset > 0.75 else []
+    if box["cls"] in {"Pedestrian", "Cyclist"}:
+        return ["E7"] if offset > 0.55 and (med_u > 0.42 * box["l"] or med_v > 0.42 * box["w"]) else []
+    return ["E7"] if offset > 1.85 and (med_u > 0.45 * box["l"] or med_v > 0.45 * box["w"]) else []
 
 
 def rule_axis(box, ctx):
-    """Flag a possible mismatch between box heading axis and LiDAR PCA axis."""
+    """Flag a possible mismatch between box heading axis and LiDAR PCA axis.
+
+    Requires sufficient longitudinal span (u_span >= 1.2 m) and strong elongation
+    (major/minor >= 3.0) so flat front/rear bumpers viewed head-on are not flagged.
+    """
     if box["cls"] not in {"Car", "Truck", "Bus"}:
         return []
 
     points = ctx.points_in_box(box)
+    if len(points) < 20:
+        return []
 
-    if len(points) < 12:
+    dx = points[:, 0] - box["x"]
+    dy = points[:, 1] - box["y"]
+    c, s = math.cos(box["yaw"]), math.sin(box["yaw"])
+    u = c * dx + s * dy
+    if float(np.percentile(u, 98) - np.percentile(u, 2)) < 1.2:
         return []
 
     xy = points[:, :2]
     centered = xy - np.mean(xy, axis=0)
-
     covariance = np.cov(centered, rowvar=False)
     eigenvalues, eigenvectors = np.linalg.eigh(covariance)
 
     minor = max(float(eigenvalues[0]), 1e-9)
     major = float(eigenvalues[1])
-
-    # Avoid estimating direction when the point distribution is nearly round.
-    if major / minor < 1.5:
+    if major / minor < 3.0:
         return []
 
     principal = eigenvectors[:, 1]
     point_yaw = math.atan2(principal[1], principal[0])
-
-    # Compare axes modulo pi. PCA cannot distinguish front from rear.
     delta = abs((point_yaw - box["yaw"] + math.pi / 2) % math.pi - math.pi / 2)
-
     return ["E1"] if delta > math.radians(35) else []
 
 
