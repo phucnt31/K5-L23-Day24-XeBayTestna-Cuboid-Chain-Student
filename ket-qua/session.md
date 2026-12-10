@@ -25,7 +25,7 @@
 | `L2` | `s01f52 s01f59 s05f44 s02f03 s01f51 s02f58` | `Trinh` | `Khanh` | `Phuc` | 42 |
 | `L3` | `s03f13 s02f44 s01f12 s03f16 s05f40 s05f38` | `Khanh` | `Phuc` | `Dang` | *(điền sau T2)* |
 | `L4` | `s05f20 s02f02 s03f14 s01f47 s05f00 s04f13` | `Phuc` | `Dang` | `Quan` | *(điền sau T2)* |
-| `L5` | `s05f53 s02f47 s04f38 s04f42 s04f06 s03f05` | `Dang` | `Quan` | `Trinh` | *(điền sau T2)* |
+| `L5` | `s05f53 s02f47 s04f38 s04f42 s04f06 s03f05` | `Dang` | `Quan` | `Trinh` | 81 |
 
 ## Lịch chuyền Vòng 2 (`ket-qua/schedule_r2.csv`)
 
