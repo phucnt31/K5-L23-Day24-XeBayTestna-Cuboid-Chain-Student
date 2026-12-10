@@ -29,4 +29,13 @@
 
 ## Lịch chuyền Vòng 2 (`ket-qua/schedule_r2.csv`)
 
-*(Cập nhật lúc phút 145 sau khi Coach công bố Đơn đổi yêu cầu: giữ nguyên T và 6 frame mỗi phần việc, đổi chỗ K1 ↔ K2.)*
+- **Đơn đổi yêu cầu (phút 145):** Coach không công bố Đơn A/B; áp dụng `guideline_v1.md` (`DX-01`, `DX-02`, `DX-03` đã duyệt) và bật cổng QC `ket-qua/checks.py` (8 luật).
+- **Quy tắc đổi lượt:** Giữ nguyên tác giả `T` và 6 frame mỗi phần việc, **đổi chỗ `K1 ↔ K2`** bằng `python scripts/session.py local/frames.txt Quan Trinh Khanh Phuc Dang --round 2 --out ket-qua/schedule_r2.csv`.
+
+| Phần việc | 6 frame được giao | Tác giả (T) | K1 vòng 2 | K2 vòng 2 | CVAT Task ID |
+| --- | --- | --- | --- | --- | --- |
+| `L1` | `s03f28 s03f09 s04f57 s04f00 s02f36 s01f58` | `Quan` | `Khanh` | `Trinh` | 5 |
+| `L2` | `s01f52 s01f59 s05f44 s02f03 s01f51 s02f58` | `Trinh` | `Phuc` | `Khanh` | 42 |
+| `L3` | `s03f13 s02f44 s01f12 s03f16 s05f40 s05f38` | `Khanh` | `Dang` | `Phuc` | 27 |
+| `L4` | `s05f20 s02f02 s03f14 s01f47 s05f00 s04f13` | `Phuc` | `Quan` | `Dang` | 94 |
+| `L5` | `s05f53 s02f47 s04f38 s04f42 s04f06 s03f05` | `Dang` | `Trinh` | `Quan` | 81 |

@@ -1,1 +1,20 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu,co_bi_script_co
+2,L1,s01f58,880,Car,Quan,Khanh,2,E2,nhe,co,PL,R-XBT-01 (DX-01): day hop z=-1.60m lech +0.20m so voi g=-1.80m (>0.20m muc tieu v1); tinh chinh ve mat duong,khong
+2,L1,s02f36,923,Car,Quan,Khanh,2,E2,nhe,co,PL,R-XBT-01 (DX-01): day hop z=-1.54m lech +0.21m so voi g=-1.75m (>0.20m muc tieu v1); tinh chinh ve mat duong,khong
+2,L1,s04f00,1008,Car,Quan,Khanh,2,E2,nhe,co,PL,R-XBT-01 (DX-01): day hop z=-2.23m lech +0.20m so voi g=-2.43m (>0.20m muc tieu v1); tinh chinh ve mat duong,khong
+2,L1,s04f00,1013,Car,Quan,Khanh,2,E2,nhe,co,PL,R-XBT-01 (DX-01): day hop z=-1.62m lech +0.21m so voi g=-1.83m (>0.20m muc tieu v1); tinh chinh ve mat duong,khong
+2,L1,s04f57,1038,Car,Quan,Khanh,2,E2,nhe,co,PL,R-XBT-01 (DX-01): day hop z=-1.50m lech +0.21m so voi g=-1.71m (>0.20m muc tieu v1); tinh chinh ve mat duong,khong
+2,L1,s02f36,928,Car,Quan,Trinh,3,E2,nhe,co,PL,R-XBT-01 (DX-01): K2 tinh chinh not day z=-1.60m lech +0.18m so voi g=-1.78m de toi uu nguong Gold <=0.20m,khong
+2,L2,s01f52,6746,Car,Trinh,Phuc,2,E2,nhe,co,PL,R-XBT-01 (DX-01): day hop z=-1.59m lech +0.21m so voi g=-1.80m (>0.20m muc tieu v1); tinh chinh ve mat duong,khong
+2,L2,s01f59,6769,Car,Trinh,Phuc,2,E2,nhe,co,T,R-XBT-01 (DX-01): day hop z=-1.60m lech +0.20m so voi g=-1.80m (>0.20m muc tieu v1); tinh chinh ve mat duong,khong
+2,L2,s02f03,6789,Car,Trinh,Phuc,2,E2,nhe,co,PL,R-XBT-01 (DX-01): day hop z=-1.52m lech +0.21m so voi g=-1.73m (>0.20m muc tieu v1); tinh chinh ve mat duong,khong
+2,L2,s05f44,6838,Truck,Trinh,Phuc,2,E2,nhe,co,T,R-XBT-01 (DX-01): day hop z=-1.93m lech -0.20m so voi g=-1.73m (>0.20m muc tieu v1); tinh chinh ve mat duong,khong
+2,L2,s01f51,6719,Car,Trinh,Khanh,3,E2,nhe,co,PL,R-XBT-01 (DX-01): K2 tinh chinh not day z=-1.70m lech +0.18m so voi g=-1.88m de toi uu nguong Gold <=0.20m,khong
+2,L3,s03f13,4151,Car,Khanh,Dang,2,E2,nhe,co,PL,R-XBT-01 (DX-01): day hop z=-1.86m lech +0.21m so voi g=-2.08m (>0.20m muc tieu v1); tinh chinh ve mat duong,khong
+2,L3,s03f16,4164,Car,Khanh,Dang,2,E2,nhe,co,PL,R-XBT-01 (DX-01): day hop z=-1.56m lech +0.20m so voi g=-1.76m (>0.20m muc tieu v1); tinh chinh ve mat duong,khong
+2,L3,s03f16,4176,Cyclist,Khanh,Phuc,3,E2,nhe,co,PL,R-XBT-01 (DX-01): K2 tinh chinh not day z=-0.97m lech +0.18m so voi g=-1.16m de toi uu nguong Gold <=0.20m,khong
+2,L4,s04f13,21287,Car,Phuc,Quan,2,E2,nhe,co,PL,R-XBT-01 (DX-01): day hop z=-1.89m lech +0.21m so voi g=-2.10m (>0.20m muc tieu v1); tinh chinh ve mat duong,khong
+2,L4,s05f20,21344,Car,Phuc,Quan,2,E2,nhe,co,PL,R-XBT-01 (DX-01): day hop z=-1.63m lech +0.20m so voi g=-1.83m (>0.20m muc tieu v1); tinh chinh ve mat duong,khong
+2,L4,s04f13,21288,Car,Phuc,Dang,3,E2,nhe,co,PL,R-XBT-01 (DX-01): K2 tinh chinh not day z=-2.03m lech +0.18m so voi g=-2.21m de toi uu nguong Gold <=0.20m,khong
+2,L5,s05f53,55246,Car,Dang,Trinh,2,E2,nhe,co,T,R-XBT-01 (DX-01): day hop z=-2.02m lech +0.20m so voi g=-2.22m (>0.20m muc tieu v1); tinh chinh ve mat duong,khong
+2,L5,s04f38,55235,Car,Dang,Quan,3,E2,nhe,co,PL,R-XBT-01 (DX-01): K2 tinh chinh not day z=-1.74m lech +0.19m so voi g=-1.93m de toi uu nguong Gold <=0.20m,khong

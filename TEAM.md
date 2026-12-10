@@ -33,8 +33,8 @@ Mỗi người ghi một việc đã làm và một thay đổi sẽ thử ở v
 
 | Thành viên | Việc đã làm (vòng 1) | Thay đổi sẽ thử ở vòng 2 |
 | --- | --- | --- |
-| Quan | *(điền sau T5)* | *(điền sau T5)* |
-| Trinh | *(điền sau T5)* | *(điền sau T5)* |
-| Khanh | *(điền sau T5)* | *(điền sau T5)* |
-| Phuc | *(điền sau T5)* | *(điền sau T5)* |
-| Dang | *(điền sau T5)* | *(điền sau T5)* |
+| Quan | Điều phối lịch chuyền (`session.py`, `labkit`), gán tác giả `L1` (`142` hộp), kiểm K1 `L5` và K2 `L4`. | Chạy cổng QC `checks.py` (`R_DAY`, `R_EGO`, `R_SIZE`) và hạ đáy view Side `≤ 0,20 m` trước khi xuất `r2_L1_T.csv` (giảm lỗi `T` từ `0,70` xuống `≤ 0,10/10 hộp`). |
+| Trinh | Soạn `guideline_v0.md` (7 Rule ID), gán tác giả `L2` (`80` hộp), kiểm K1 `L1` và K2 `L5`, soạn `cr_form.csv` & `guideline_v1.md`. | Khi kiểm K1 phần `L5`, soi đáy `≤ 0,20 m` (`DX-01`) và đối chiếu cờ `R_DAY` để giảm lỗi bỏ lọt K1 từ `0,99` xuống `≤ 0,20/10 hộp`. |
+| Khanh | Chốt `best_config.json` (giảm 51% chi phí sửa), viết & tinh chỉnh `checks.py` (8 luật), gán tác giả `L3`, kiểm K1 `L2` và K2 `L1`. | Bật cổng QC `checks.py` đầy đủ trên phần `L1` khi kiểm K1 để giảm lỗi bỏ lọt từ `0,50` xuống `≤ 0,10/10 hộp`. |
+| Phuc | Quản lý repo fork, gán tác giả `L4`, kiểm K1 `L3` và K2 `L2`, gom `audit_log_r1.csv` (`99` dòng) và lập `member_report_v0.md`. | Soát khoảng hở đáy `≤ 0,20 m` ở view Side trên mọi hộp phần `L2` khi kiểm K1 để giảm lỗi bỏ lọt từ `0,78` xuống `≤ 0,15/10 hộp`. |
+| Dang | Gán tác giả `L5` (`61` hộp), kiểm K1 `L4` và K2 `L3`, phụ soi `bev_viz.py` và chuẩn bị lấy mẫu QC 5. | Áp dụng checklist đáy `≤ 0,20 m` và cổng QC trên phần `L3` khi kiểm K1 để giảm lỗi bỏ lọt từ `1,53` xuống `≤ 0,25/10 hộp`. |
