@@ -75,6 +75,178 @@ def rule_pts(box, ctx):
 
 # Add at least three rule_* functions. Each returns a list of error codes.
 
+# Quy ước bắt buộc:
+# - Tên hàm bắt đầu bằng `rule_`.
+# - Giao diện: `def rule_ten(box, ctx):`
+# - Trả về list mã lỗi, ví dụ `["E6"]`, `["E1"]` hoặc `[]`.
+# - Không tự đọc CSV hay BIN trong từng rule; sử dụng dữ liệu qua `box` và `ctx`.
+# - Không sửa `load_snapshot`, `load_points`, `Context` hoặc `main`.
+# - Các luật chỉ gắn cờ để kiểm tra lại, không tự động sửa cuboid.
+
+# Gửi lại phần code và giải thích ngưỡng sử dụng để mình tích hợp vào `ket-qua/checks.py`.
+
+def _box_corners(box):
+    """Return the four BEV corners of an oriented cuboid."""
+    c, s = math.cos(box["yaw"]), math.sin(box["yaw"])
+    local = [
+        (box["l"] / 2, box["w"] / 2),
+        (box["l"] / 2, -box["w"] / 2),
+        (-box["l"] / 2, -box["w"] / 2),
+        (-box["l"] / 2, box["w"] / 2),
+    ]
+    return [
+        (box["x"] + c * u - s * v, box["y"] + s * u + c * v)
+        for u, v in local
+    ]
+
+
+def _cross(a, b):
+    return a[0] * b[1] - a[1] * b[0]
+
+
+def _polygon_area(poly):
+    if len(poly) < 3:
+        return 0.0
+    total = 0.0
+    for i, p in enumerate(poly):
+        q = poly[(i + 1) % len(poly)]
+        total += p[0] * q[1] - q[0] * p[1]
+    return abs(total) * 0.5
+
+
+def _polygon_intersection(subject, clip):
+    """Sutherland-Hodgman clipping for two convex polygons."""
+    output = list(subject)
+
+    signed_area = sum(
+        _cross(clip[i], clip[(i + 1) % len(clip)])
+        for i in range(len(clip))
+    )
+    orientation = 1.0 if signed_area >= 0 else -1.0
+
+    for i, a in enumerate(clip):
+        b = clip[(i + 1) % len(clip)]
+        edge = (b[0] - a[0], b[1] - a[1])
+        source = output
+        output = []
+
+        if not source:
+            break
+
+        def inside(p):
+            rel = (p[0] - a[0], p[1] - a[1])
+            return orientation * _cross(edge, rel) >= -1e-9
+
+        def intersection(p, q):
+            direction = (q[0] - p[0], q[1] - p[1])
+            rel = (p[0] - a[0], p[1] - a[1])
+            denominator = _cross(edge, direction)
+
+            if abs(denominator) < 1e-12:
+                return q
+
+            t = -_cross(edge, rel) / denominator
+            return (
+                p[0] + t * direction[0],
+                p[1] + t * direction[1],
+            )
+
+        previous = source[-1]
+        for current in source:
+            if inside(current):
+                if not inside(previous):
+                    output.append(intersection(previous, current))
+                output.append(current)
+            elif inside(previous):
+                output.append(intersection(previous, current))
+            previous = current
+
+    return output
+
+
+def _bev_iou(box_a, box_b):
+    """Calculate BEV IoU between two oriented cuboids."""
+    poly_a = _box_corners(box_a)
+    poly_b = _box_corners(box_b)
+
+    area_a = box_a["l"] * box_a["w"]
+    area_b = box_b["l"] * box_b["w"]
+
+    intersection = _polygon_intersection(poly_a, poly_b)
+    intersection_area = _polygon_area(intersection)
+
+    union = area_a + area_b - intersection_area
+    return intersection_area / union if union > 0 else 0.0
+
+
+def rule_overlap(box, ctx):
+    """Flag suspiciously overlapping cuboids as possible duplicate boxes."""
+    for other in ctx.neighbors(box, 8.0):
+        if other["id"] == box["id"]:
+            continue
+
+        # Check each pair once to avoid unnecessary calculations.
+        if str(other["id"]) <= str(box["id"]):
+            continue
+
+        if _bev_iou(box, other) > 0.30:
+            return ["E6"]
+
+    return []
+
+
+def rule_center(box, ctx):
+    """Flag a large offset between box center and LiDAR point median."""
+    points = ctx.points_in_box(box)
+
+    # Sparse point clouds are not reliable enough for center estimation.
+    if len(points) < 10:
+        return []
+
+    median_x = float(np.median(points[:, 0]))
+    median_y = float(np.median(points[:, 1]))
+
+    offset = math.hypot(
+        median_x - box["x"],
+        median_y - box["y"],
+    )
+
+    # This is a review threshold, not an automatic proof of a wrong center.
+    return ["E7"] if offset > 0.75 else []
+
+
+def rule_axis(box, ctx):
+    """Flag a possible mismatch between box heading axis and LiDAR PCA axis."""
+    if box["cls"] not in {"Car", "Truck", "Bus"}:
+        return []
+
+    points = ctx.points_in_box(box)
+
+    if len(points) < 12:
+        return []
+
+    xy = points[:, :2]
+    centered = xy - np.mean(xy, axis=0)
+
+    covariance = np.cov(centered, rowvar=False)
+    eigenvalues, eigenvectors = np.linalg.eigh(covariance)
+
+    minor = max(float(eigenvalues[0]), 1e-9)
+    major = float(eigenvalues[1])
+
+    # Avoid estimating direction when the point distribution is nearly round.
+    if major / minor < 1.5:
+        return []
+
+    principal = eigenvectors[:, 1]
+    point_yaw = math.atan2(principal[1], principal[0])
+
+    # Compare axes modulo pi. PCA cannot distinguish front from rear.
+    delta = abs((point_yaw - box["yaw"] + math.pi / 2) % math.pi - math.pi / 2)
+
+    return ["E1"] if delta > math.radians(35) else []
+
+
 
 def load_snapshot(path):
     boxes = {}
